@@ -40,17 +40,16 @@ jobs:
       - name: Build API_KEY value
         id: api_key
         run: |
-          echo "::set-output name=value::${{ matrix.bearer && 'Bearer ' || '' }}${{ secrets[matrix.api_key] }}"
+          echo "value=${{ matrix.bearer && 'Bearer ' || '' }}${{ secrets[matrix.api_key] }}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Setup Ruby and install gems
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          ruby-version: 2.6
-          rubygems: 3.2.32 # Required for GEM_HOST_API_KEY to work (delete if we use Ruby 3)
+          ruby-version: '3.4'
 
       # The `computed` value here is to solve for `-pre` style tags.
       # `raw_value` is what comes directly from the VERSION value, and
@@ -59,9 +58,9 @@ jobs:
         id: gem_version
         run: |
           ruby -r ./lib/justifi/version.rb -e '
-            puts "::set-output name=raw_value::#{Justifi::VERSION}"
-            puts "::set-output name=computed::#{Gem::Version.new(Justifi::VERSION)}"
-          '
+            puts "raw_value=#{Justifi::VERSION}"
+            puts "computed=#{Gem::Version.new(Justifi::VERSION)}"
+          ' >> "$GITHUB_OUTPUT"
 
       # Combination of bundler's release steps and the steps here:
       #

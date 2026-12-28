@@ -10,7 +10,7 @@ module Justifi
         headers[:authorization] = "Bearer #{Justifi::OAuth.get_token}"
 
         headers = Util.normalize_headers(headers)
-        super(path, params, headers)
+        super
       end
 
       def execute_get_request(path, params, headers)
@@ -26,7 +26,7 @@ module Justifi
         headers[:authorization] = "Bearer #{Justifi::OAuth.get_token}"
 
         headers = Util.normalize_headers(headers)
-        super(path, params, headers)
+        super
       end
 
       def list(path, params = {}, headers = {})

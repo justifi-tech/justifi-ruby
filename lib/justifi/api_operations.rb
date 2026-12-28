@@ -88,7 +88,7 @@ module Justifi
           true
         when Justifi::Error
           # 409 Conflict
-          return true if error.response_code == 409
+          true if error.response_code == 409
           # Add more cases
         else
           false
