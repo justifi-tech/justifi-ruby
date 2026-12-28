@@ -17,13 +17,13 @@ jobs:
       name: 'staging'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Setup Ruby and install gems
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-          ruby-version: 2.6
+          ruby-version: '3.4'
 
       - name: Run tests
         env:
@@ -34,20 +34,11 @@ jobs:
         run: bundle exec rspec
 
       - name: Configure AWS credentials from OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-region: us-east-1
           role-to-assume: ${{ secrets.DEPLOYMENT_ROLE }}
 
       - name: Deploy coverage to S3
-        uses: zdurham/s3-upload-github-action@master
-        with:
-          args: --acl public-read
-        env:
-          FILE: "coverage/coverage_badge_total.svg"
-          S3_BUCKET: ${{ secrets.AWS_STAGING_BUCKET_NAME }}
-          S3_KEY: "coverage_badge_total.svg"
-
-      - name: Change coverage_badge_total.svg Cache-Control
         run: |
           aws s3 cp coverage/coverage_badge_total.svg s3://${{ secrets.AWS_STAGING_BUCKET_NAME }}/coverage_badge_total.svg --metadata-directive REPLACE --cache-control "max-age=0" --acl public-read --content-type "image/svg+xml"
