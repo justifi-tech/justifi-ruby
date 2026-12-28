@@ -34,7 +34,7 @@ module Justifi
 
     def bad_credentials?
       # TODO: improve this
-      return true if client_id.nil? || client_secret.nil?
+      true if client_id.nil? || client_secret.nil?
     end
 
     def clear_credentials

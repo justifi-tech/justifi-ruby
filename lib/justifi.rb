@@ -43,17 +43,16 @@ module Justifi
     def_delegators :@config, :client_id=, :client_id
     def_delegators :@config, :client_secret=, :client_secret
     def_delegators :@config, :access_token=, :access_token
-    def_delegators :@config, :credentials, :credentials
-    def_delegators :@config, :credentials=, :credentials=
+    def_delegators :@config, :credentials
+    def_delegators :@config, :credentials=
     def_delegators :@config, :max_attempts=, :max_attempts
-    def_delegators :@config, :max_attempts, :max_attempts
-    def_delegators :@config, :clear_credentials, :clear_credentials
+    def_delegators :@config, :clear_credentials
     def_delegators :@config, :environment=, :environment
-    def_delegators :@config, :use_staging, :use_staging
-    def_delegators :@config, :use_production, :use_production
-    def_delegators :@config, :api_url, :api_url
+    def_delegators :@config, :use_staging
+    def_delegators :@config, :use_production
+    def_delegators :@config, :api_url
 
-    def_delegators :@cache, :clear_cache, :clear_cache
+    def_delegators :@cache, :clear_cache
 
     def clear
       Justifi.clear_cache

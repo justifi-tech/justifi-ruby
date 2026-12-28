@@ -7,10 +7,10 @@ module Justifi
     attr_reader :justifi_object
     attr_accessor :request_params, :request_headers, :path
 
-    def_delegators :@justifi_object, :data, :data
-    def_delegators :@justifi_object, :page_info, :page_info
-    def_delegators :@justifi_object, :http_status, :http_status
-    def_delegators :@justifi_object, :raw_response, :raw_response
+    def_delegators :@justifi_object, :data
+    def_delegators :@justifi_object, :page_info
+    def_delegators :@justifi_object, :http_status
+    def_delegators :@justifi_object, :raw_response
 
     # An empty list object to return when has_next or has_previous
     # does not exist
