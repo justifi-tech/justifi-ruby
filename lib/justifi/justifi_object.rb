@@ -21,7 +21,7 @@ module Justifi
 
     protected def initialize_from(values, headers)
       values.each do |k, v|
-        instance_variable_set("@#{k}", v.is_a?(Hash) ? OpenStruct.new(v) : v)
+        instance_variable_set("@#{k}", convert_value(v))
         self.class.send(:define_method, k, proc { instance_variable_get("@#{k}") })
         self.class.send(:define_method, "#{k}=", proc { |v| instance_variable_set("@#{k}", v) })
       end
@@ -29,6 +29,17 @@ module Justifi
       @headers = Util.normalize_headers(headers)
 
       self
+    end
+
+    private def convert_value(value)
+      case value
+      when Hash
+        OpenStruct.new(value.transform_values { |item| convert_value(item) })
+      when Array
+        value.map { |item| convert_value(item) }
+      else
+        value
+      end
     end
   end
 end
