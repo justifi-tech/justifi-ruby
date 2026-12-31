@@ -35,6 +35,11 @@ RSpec.describe Justifi::PaymentMethod do
       let(:next_card_id) { "pm_1234xyz" }
       let(:next_page) { object.next_page }
 
+      it "exposes nested fields in paginated responses" do
+        expect(object.data.first.card.brand).to eq("visa")
+        expect(object.data.first[:card][:brand]).to eq("visa")
+      end
+
       it do
         Stubs::PaymentMethod.success_list({after_cursor: object.end_cursor}, next_card_id)
         object.each do |payment_method|
@@ -88,6 +93,12 @@ RSpec.describe Justifi::PaymentMethod do
       it do
         expect(justifi_object).to be_a(Justifi::JustifiObject)
         expect(justifi_object.raw_response.http_status).to eq(200)
+      end
+
+      it "exposes nested response fields without changing the raw response" do
+        expect(justifi_object.data.card.brand).to eq("Visa")
+        expect(justifi_object.data[:card][:brand]).to eq("Visa")
+        expect(justifi_object.raw_response.data[:data][:card]).to be_a(Hash)
       end
     end
   end
